@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tennis West Sports</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:
+linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+url('https://i.pinimg.com/736x/b1/f5/20/b1f52081009e0d6553c9dbc477204839.jpg');
+background-size: cover;
+background-position: center;
+background-attachment: fixed;
+background-repeat: no-repeat;
+}
+
+header{
+position:fixed;
+top:0;
+width:100%;
+background:#111;
+padding:15px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:1000;
+}
+
+.logo{
+color:white;
+font-size:24px;
+font-weight:bold;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+font-weight:600;
+transition:.3s;
+}
+
+nav a:hover{
+color:#ff6600;
+}
+
+section{
+padding:100px 50px 60px;
+}
+
+.hero{
+margin-top:40px;
+}
+
+.hero video{
+width:100%;
+border-radius:15px;
+box-shadow:0 5px 20px rgba(0,0,0,.2);
+}
+
+.security{
+background:linear-gradient(135deg,#d9d9d9,#f5f5f5,#a8a8a8);
+padding:20px;
+margin-top:20px;
+border-radius:15px;
+border:2px solid #D4AF37;
+border-top:4px solid #D4AF37;
+border-right:4px solid #D4AF37;
+box-shadow:0 4px 15px rgba(0,0,0,0.2);
+color:#222;
+backdrop-filter:blur(8px);
+-webkit-backdrop-filter:blur(8px);
+}
+
+.security{
+position:relative;
+}
+
+.security::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:50px;
+height:50px;
+border-top:4px solid #D4AF37;
+border-left:4px solid #D4AF37;
+border-top-left-radius:15px;
+}
+
+.security::after{
+content:"";
+position:absolute;
+top:0;
+right:0;
+width:50px;
+height:50px;
+border-top:4px solid #D4AF37;
+border-right:4px solid #D4AF37;
+border-top-right-radius:15px;
+}
+
+.filters{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:10px;
+margin-bottom:25px;
+}
+
+.filters input,
+.filters select{
+padding:12px;
+border:1px solid #ddd;
+border-radius:8px;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+}
+
+.card{
+background:rgba(255,255,255,0.12);
+backdrop-filter:blur(15px);
+-webkit-backdrop-filter:blur(15px);
+border:1px solid rgba(212,175,55,0.3);
+box-shadow:0 8px 30px rgba(0,0,0,0.4);
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.card-content{
+padding:15px;
+}
+
+.price{
+font-size:24px;
+font-weight:700;
+background:linear-gradient(
+45deg,
+#BF953F,
+#FCF6BA,
+#B38728,
+#FBF5B7,
+#AA771C
+);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+background-clip:text;
+text-shadow:1px 1px 3px rgba(0,0,0,0.2);
+}
+
+.old-price{
+text-decoration:line-through;
+color:#800020; /* Rojo tinto */
+font-size:14px;
+font-weight:bold;
+}
+
+.discount{
+background:linear-gradient(135deg,#d9d9d9,#f5f5f5,#a8a8a8);
+color:#222;
+padding:5px 10px;
+border-radius:5px;
+font-size:12px;
+display:inline-block;
+margin-top:5px;
+font-weight:bold;
+border:1px solid #999;
+}
+
+.btn{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:none;
+background:linear-gradient(135deg,#d9d9d9,#f5f5f5,#a8a8a8);
+color:#222;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+transition:.3s;
+border:1px solid #999;
+}
+
+.btn:hover{
+background:linear-gradient(135deg,#f5f5f5,#ffffff,#c0c0c0);
+transform:translateY(-2px);
+}
+
+.contact-box{
+background:rgba(255,255,255,0.12);
+backdrop-filter:blur(15px);
+-webkit-backdrop-filter:blur(15px);
+padding:30px;
+border-radius:15px;
+border:1px solid rgba(212,175,55,0.3);
+box-shadow:0 8px 30px rgba(0,0,0,0.4);
+color:white;
+}
+
+footer{
+background:#111;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+/* Modal */
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.7);
+justify-content:center;
+align-items:center;
+z-index:2000;
+}
+
+.modal-content{
+background:white;
+width:90%;
+max-width:700px;
+padding:30px;
+border-radius:15px;
+position:relative;
+max-height:80vh;
+overflow:auto;
+}
+
+.close{
+position:absolute;
+right:20px;
+top:10px;
+font-size:30px;
+cursor:pointer;
+}
+
+.cart-item{
+display:flex;
+justify-content:space-between;
+margin:15px 0;
+padding-bottom:10px;
+border-bottom:1px solid #ddd;
+}
+
+.remove{
+background:red;
+color:white;
+border:none;
+padding:5px 10px;
+border-radius:5px;
+cursor:pointer;
+}
+
+.total{
+font-size:32px;
+font-weight:bold;
+margin-top:20px;
+text-align:center;
+background:linear-gradient(
+45deg,
+#BF953F,
+#FCF6BA,
+#B38728,
+#FBF5B7,
+#AA771C
+);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+background-clip:text;
+animation:pulseGold 1.5s infinite;
+}
+
+.buy{
+background:linear-gradient(
+135deg,
+#BF953F,
+#FCF6BA,
+#B38728,
+#FBF5B7,
+#AA771C
+);
+color:#111;
+padding:12px;
+width:100%;
+border:none;
+border-radius:12px;
+font-size:18px;
+font-weight:bold;
+margin-top:20px;
+cursor:pointer;
+box-shadow:
+0 0 15px rgba(212,175,55,0.8),
+0 0 30px rgba(212,175,55,0.5);
+transition:all .3s ease;
+}
+
+.buy:hover{
+transform:translateY(-3px);
+box-shadow:
+0 0 25px rgba(252,246,186,1),
+0 0 45px rgba(212,175,55,0.9);
+}
+
+.badge{
+background:red;
+color:white;
+padding:3px 8px;
+border-radius:50%;
+font-size:12px;
+}
+
+section h2{
+background:linear-gradient(
+45deg,
+#BF953F,
+#FCF6BA,
+#B38728,
+#FBF5B7,
+#AA771C
+);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+background-clip:text;
+font-weight:700;
+font-size:32px;
+text-transform:uppercase;
+}
+
+.success-modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.85);
+justify-content:center;
+align-items:center;
+z-index:5000;
+}
+
+.success-box{
+background:white;
+padding:40px;
+border-radius:25px;
+text-align:center;
+max-width:500px;
+width:90%;
+animation:pop .6s ease;
+box-shadow:0 0 40px rgba(212,175,55,.8);
+}
+
+.success-icon{
+font-size:80px;
+color:#D4AF37;
+animation:bounce 1s infinite;
+}
+
+.success-box h1{
+color:#D4AF37;
+margin:15px 0;
+}
+
+.gold-balloons{
+font-size:40px;
+margin:20px 0;
+animation:float 2s infinite;
+}
+
+.success-btn{
+background:linear-gradient(
+135deg,
+#BF953F,
+#FCF6BA,
+#B38728,
+#FBF5B7,
+#AA771C
+);
+border:none;
+padding:12px 25px;
+border-radius:12px;
+font-weight:bold;
+cursor:pointer;
+}
+
+@keyframes pop{
+from{
+transform:scale(.5);
+opacity:0;
+}
+to{
+transform:scale(1);
+opacity:1;
+}
+}
+
+@keyframes bounce{
+50%{
+transform:translateY(-10px);
+}
+}
+
+@keyframes float{
+50%{
+transform:translateY(-8px);
+}
+}
+
+@keyframes pulseGold{
+
+0%{
+transform:scale(1);
+filter:drop-shadow(0 0 5px #D4AF37);
+}
+
+50%{
+transform:scale(1.15);
+filter:drop-shadow(0 0 20px #FCF6BA);
+}
+
+100%{
+transform:scale(1);
+filter:drop-shadow(0 0 5px #D4AF37);
+}
+
+}
+
+/* Pantalla de inicio premium */
+
+#intro{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:
+    radial-gradient(circle,#111,#000);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:99999;
+    animation:fadeOut 1s ease forwards;
+    animation-delay:3s;
+}
+
+.intro-content{
+    text-align:center;
+}
+
+.intro-content h1{
+    font-size:70px;
+    letter-spacing:8px;
+    text-transform:uppercase;
+
+    background:linear-gradient(
+    45deg,
+    #BF953F,
+    #FCF6BA,
+    #B38728,
+    #FBF5B7,
+    #AA771C
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+    animation:goldGlow 2s infinite;
+}
+
+.intro-content p{
+    color:white;
+    font-size:20px;
+    letter-spacing:5px;
+    margin-top:15px;
+    opacity:.8;
+}
+
+@keyframes goldGlow{
+
+0%{
+filter:drop-shadow(0 0 10px #D4AF37);
+transform:scale(1);
+}
+
+50%{
+filter:drop-shadow(0 0 35px #FCF6BA);
+transform:scale(1.05);
+}
+
+100%{
+filter:drop-shadow(0 0 10px #D4AF37);
+transform:scale(1);
+}
+
+}
+
+@keyframes fadeOut{
+
+to{
+opacity:0;
+visibility:hidden;
+}
+
+}
+</style>
+</head>
+<body>
+<div id="intro">
+    <div class="intro-content">
+        <h1>TENNIS WEST SPORTS</h1>
+        <p>Luxury Sneakers Experience</p>
+    </div>
+</div>
+
+<header>
+
+<div class="logo">👟 Tennis West Sports</div>
+
+<nav>
+<a href="#inicio">Inicio</a>
+<a href="#productos">Productos</a>
+<a href="#envios">Envíos</a>
+<a href="#contacto">Contacto</a>
+<a href="#" id="openCart">
+🛒 Carrito <span class="badge" id="cartCount">0</span>
+</a>
+</nav>
+
+</header>
+
+<section id="inicio" class="hero">
+
+<video autoplay muted loop controls>
+<source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+</video>
+
+<div class="security">
+<h3>🔒 Compra Segura</h3>
+<p>
+Sitio protegido mediante cifrado SSL, pagos seguros,
+protección de datos personales y seguimiento de envíos.
+</p>
+</div>
+
+</section>
+
+<section id="productos">
+
+<h2>Catálogo de Tenis Deportivos</h2>
+
+<br>
+
+<div class="filters">
+
+<input type="text" id="search" placeholder="Buscar producto">
+
+<select id="brand">
+<option value="">Marca</option>
+<option>Nike</option>
+<option>Adidas</option>
+<option>Puma</option>
+<option>New Balance</option>
+<option>Golden Goose</option>
+<option>Under Armour</option>
+<option>Reebok</option>
+<option>Asics</option>
+</select>
+
+<select id="gender">
+<option value="">Género</option>
+<option>Hombre</option>
+<option>Mujer</option>
+<option>Unisex</option>
+</select>
+
+<select id="size">
+<option value="">Talla</option>
+<option>24</option>
+<option>25</option>
+<option>26</option>
+<option>27</option>
+<option>28</option>
+<option>29</option>
+<option>30</option>
+</select>
+
+<select id="color">
+<option value="">Color</option>
+<option>Azul</option>
+<option>Blanco</option>
+<option>Rojo</option>
+<option>Cafe</option>
+<option>Rosas</option>
+<option>Negro</option>
+</select>
+
+<select id="style">
+<option value="">Estilo</option>
+<option>Running</option>
+<option>Casual</option>
+<option>Training</option>
+</select>
+
+</div>
+
+<div class="products" id="productsContainer"></div>
+
+</section>
+
+<section id="envios">
+
+<h2>🚚 Envíos</h2>
+
+<div class="contact-box">
+
+<p>✓ Envíos a todo México.</p>
+<p>✓ Rastreo en tiempo real.</p>
+<p>✓ Entrega estimada de 2 a 5 días hábiles.</p>
+<p>✓ Envío gratuito en compras superiores a $2,500 MXN.</p>
+
+</div>
+
+</section>
+
+<section id="contacto">
+
+<h2>📞 Contacto</h2>
+
+<div class="contact-box">
+
+<p><strong>WhatsApp:</strong> +52 55 1234 5678</p>
+<p><strong>Email:</strong> ventas@sportshoes.com</p>
+<p><strong>Horario:</strong> Lunes a Sábado 9:00 AM - 8:00 PM</p>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>© 2026 Tennis West Sports | Compra Segura</p>
+
+</footer>
+
+<div class="modal" id="cartModal">
+
+<div class="modal-content">
+
+<span class="close">&times;</span>
+
+<h2>🛒 Carrito de Compras</h2>
+
+<div id="cartItems"></div>
+
+<div class="total">
+Total: $<span id="total">0</span>
+</div>
+
+<button class="buy" onclick="checkout()">
+Finalizar Compra
+</button>
+
+</div>
+
+</div>
+
+<div class="modal" id="paymentModal">
+
+<div class="modal-content">
+
+<span class="close" onclick="closePayment()">&times;</span>
+
+<h2>💳 Selecciona tu método de pago</h2>
+
+<br>
+
+<button class="buy" onclick="payMethod('Tarjeta')">
+💳 Tarjeta de Crédito/Débito
+</button>
+
+<br><br>
+
+<button class="buy" onclick="payMethod('PayPal')">
+🅿️ PayPal
+</button>
+
+<br><br>
+
+<button class="buy" onclick="payMethod('Transferencia')">
+🏦 Transferencia Bancaria
+</button>
+
+<br><br>
+
+<button class="buy" onclick="payMethod('Contra Entrega')">
+💵 Pago Contra Entrega
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+const products = [
+
+{
+id:1,
+name:"Nike Air Max",
+brand:"Nike",
+gender:"Hombre",
+sizes:["29","28","27"],
+color:"Rojo",
+style:"Running",
+price:3000,
+discount:15,
+image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff"
+},
+
+{
+id:2,
+name:"Adidas Ultraboost",
+brand:"Adidas",
+gender:"Hombre",
+sizes:["26","25"],
+color:"Azul",
+style:"Training",
+price:2800,
+discount:10,
+image:"https://images.unsplash.com/photo-1691067951700-138ca8f4841f?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTR8fHphcGF0b3MlMjBhZGlkYXN8ZW58MHx8MHx8fDA%3D"
+},
+
+{
+id:3,
+name:"Puma RS-X",
+brand:"Puma",
+gender:"Hombre",
+sizes:["30","29"],
+color:"Blanco",
+style:"Casual",
+price:2500,
+discount:20,
+image:"https://images.unsplash.com/photo-1608231387042-66d1773070a5"
+},
+
+{
+id:4,
+name:"Balerinas Speedcat",
+brand:"Puma",
+gender:"Mujer",
+sizes:["25","24"],
+color:"Rojo",
+style:"Casual",
+price:1899,
+discount:15,
+image:"https://site-product.innovasport.com/img-test/401287-07/401287-07_5-1200x1200.jpg"
+},
+
+{
+id:5,
+name:"Air Jordan 1X Travis Scott",
+brand:"Nike",
+gender:"Hombre",
+sizes:["30","29"],
+color:"Cafe",
+style:"Casual",
+price:30000,
+discount:25,
+image:"https://static.nike.com/a/images/w_1280,c_limit,q_auto,f_auto/14d82b1b-eb98-4479-98c2-be04860bebc1/fecha-de-lanzamiento-de-los-air-jordan-1-x-travis-scott-velvet-brown-and-dark-mocha-dm7866-202.jpg"
+},
+
+{
+id:6,
+name:"Urbanos Pink",
+brand:"New Balance",
+gender:"Mujer",
+sizes:["26","25","24"],
+color:"Rosas",
+style:"Running",
+price:2099,
+discount:10,
+image:"https://i.pinimg.com/1200x/e0/c5/84/e0c58480f6a8abe5a321a5fb52465751.jpg"
+},
+
+{
+id:7,
+name:"The Space West",
+brand:"Golden Goose",
+gender:"Unisex",
+sizes:["25","24"],
+color:"Azul",
+style:"Casual",
+price:10000,
+discount:15,
+image:"https://i.pinimg.com/1200x/91/dc/0b/91dc0b54954d44dbb5261e9aa91b240f.jpg"
+},
+
+{
+id:8,
+name:"Super Star",
+brand:"Adidas",
+gender:"Mujer",
+sizes:["25","24"],
+color:"Negro",
+style:"Casual",
+price:2999,
+discount:10,
+image:"https://i.pinimg.com/736x/7e/cc/eb/7eccebdd117780e238e775156cad45df.jpg"
+},
+
+{
+id:9,
+name:"New Balance 9060",
+brand:"New Balance",
+gender:"Hombre",
+sizes:["28","27"],
+color:"Negro",
+style:"Running",
+price:2600,
+discount:5,
+image:"https://i.pinimg.com/736x/2f/04/08/2f0408d9a26707792669a5b2f87a34b7.jpg"
+},
+
+{
+id:10,
+name:"Pink Star",
+brand:"Golden Goose",
+gender:"Mujer",
+sizes:["25","24"],
+color:"Rosas",
+style:"Casual",
+price:3599,
+discount:15,
+image:"https://i.pinimg.com/1200x/ac/66/12/ac6612703a6900e4a62e625dca3f2608.jpg"
+},
+
+{
+id:11,
+name:"Jet 23",
+brand:"Under Armour",
+gender:"Hombre",
+sizes:["28","27"],
+color:"Negro",
+style:"Training",
+price:2599,
+discount:10,
+image:"https://pakar.com/cdn/shop/files/123779-CF-12_5dc0444e-f6ae-41ad-9520-bbfe3324b7bc_1000x.jpg?v=1755652367"
+},
+
+{
+id:12,
+name:"Jet 23 white",
+brand:"Under Armour",
+gender:"Hombre",
+sizes:["28","27"],
+color:"Blanco",
+style:"Training",
+price:2599,
+discount:10,
+image:"https://pakar.com/cdn/shop/files/127378-CE-12_03562d8f-095f-45f8-b18e-255d98d3331e.jpg?v=1765557204"
+},
+
+{
+id:13,
+name:"Str Rosa",
+brand:"Reebok",
+gender:"Mujer",
+sizes:["24","25","26"],
+color:"Rosas",
+style:"Training",
+price:4999,
+discount:10,
+image:"https://www.titassport.com/cdn/shop/files/100231945CLOSEUPFG.jpg?v=1761677388&width=3840"
+},
+
+{
+id:14,
+name:"Ramble",
+brand:"Reebok",
+gender:"Mujer",
+sizes:["24","25","26"],
+color:"Rosas",
+style:"Training",
+price:3800,
+discount:15,
+image:"https://salvajetentacion.mx/cdn/shop/files/5c1d826e-e77e-41ad-9217-4e5fcd50c14b.jpg?v=1773178617&width=3840"
+},
+
+{
+id:15,
+name:"Nova Blast",
+brand:"Asics",
+gender:"Mujer",
+sizes:["25","26"],
+color:"Blancos",
+style:"Running",
+price:3800,
+discount:15,
+image:"https://m.media-amazon.com/images/I/41MvjqhnhhL._AC_SY300_.jpg"
+},
+
+{
+id:16,
+name:"Sneakers",
+brand:"Asics",
+gender:"Mujer",
+sizes:["25","26"],
+color:"Blancos",
+style:"Running",
+price:4000,
+discount:15,
+image:"https://en-ae.sssports.com/dw/image/v2/BDVB_PRD/on/demandware.static/-/Sites-akeneo-master-catalog/default/dwf7843699/sss/SSS2/A/S/1/2/0/SSS2_AS1202A164_110_4550456234253_2.jpg?sw=400&sh=400&sm=fit"
+},
+
+
+
+];
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function renderProducts(){
+
+const container = document.getElementById("productsContainer");
+
+const search = document.getElementById("search").value.toLowerCase();
+const brand = document.getElementById("brand").value;
+const gender = document.getElementById("gender").value;
+const size = document.getElementById("size").value;
+const color = document.getElementById("color").value;
+const style = document.getElementById("style").value;
+
+const filtered = products.filter(p =>
+
+p.name.toLowerCase().includes(search) &&
+(!brand || p.brand===brand) &&
+(!gender || p.gender===gender) &&
+(!size || p.sizes.includes(size)) &&
+(!color || p.color===color) &&
+(!style || p.style===style)
+
+);
+
+container.innerHTML="";
+
+if(filtered.length === 0){
+
+container.innerHTML = `
+<div style="
+grid-column:1/-1;
+background:white;
+padding:30px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 4px 12px rgba(0,0,0,.1);
+">
+<h3>😕 No se encontraron productos</h3>
+<p>Intenta cambiar los filtros o realizar otra búsqueda.</p>
+</div>
+`;
+
+return;
+}
+
+filtered.forEach(product=>{
+
+const finalPrice =
+product.price - (product.price * product.discount /100);
+
+
+container.innerHTML += `
+<div class="card">
+
+<img src="${product.image}">
+
+<div class="card-content">
+
+<h3>${product.name}</h3>
+
+<p>${product.brand}</p>
+
+<p>${product.gender}</p>
+
+<p><strong>Tallas:</strong></p>
+
+<select id="size-${product.id}" style="width:100%;padding:10px;margin:8px 0;border-radius:6px;">
+${product.sizes.map(size =>
+`<option value="${size}">${size}</option>`
+).join("")}
+</select>
+
+<p>${product.color}</p>
+<p>${product.style}</p>
+
+<div class="old-price">$${product.price}</div>
+
+<div class="price">$${finalPrice.toFixed(0)}</div>
+
+<div class="discount">
+-${product.discount}% OFF
+</div>
+
+<button class="btn"
+onclick="addToCart(${product.id})">
+Agregar al carrito
+</button>
+
+</div>
+</div>
+`;
+});
+
+}
+
+function addToCart(id){
+
+const product = products.find(p => p.id === id);
+
+const selectedSize =
+document.getElementById(`size-${id}`).value;
+
+const existingItem = cart.find(item =>
+item.id === id &&
+item.selectedSize === selectedSize
+);
+
+if(existingItem){
+
+existingItem.quantity += 1;
+
+}else{
+
+cart.push({
+...product,
+selectedSize,
+quantity:1
+});
+
+}
+
+saveCart();
+
+renderCart();
+
+}
+
+function removeItem(index){
+
+cart.splice(index,1);
+
+saveCart();
+
+renderCart();
+
+}
+
+function saveCart(){
+
+localStorage.setItem("cart",
+JSON.stringify(cart));
+
+}
+
+function renderCart(){
+
+const items = document.getElementById("cartItems");
+
+let total=0;
+
+items.innerHTML="";
+
+cart.forEach((item,index)=>{
+
+const finalPrice =
+item.price - (item.price*item.discount/100);
+
+total += finalPrice * item.quantity;
+
+items.innerHTML += `
+
+<div class="cart-item">
+
+<div>
+<strong>${item.name}</strong><br>
+Talla: ${item.selectedSize}<br>
+Cantidad: ${item.quantity}<br>
+$${finalPrice.toFixed(0)}
+</div>
+
+<button class="remove"
+onclick="removeItem(${index})">
+Eliminar
+</button>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("total").textContent =
+total.toFixed(0);
+
+document.getElementById("cartCount").textContent =
+cart.length;
+
+}
+
+document.querySelectorAll("input,select")
+.forEach(element=>{
+
+element.addEventListener("input",
+renderProducts);
+
+element.addEventListener("change",
+renderProducts);
+
+});
+
+const modal =
+document.getElementById("cartModal");
+
+document.getElementById("openCart")
+.onclick = () => {
+
+modal.style.display="flex";
+
+renderCart();
+
+};
+
+document.querySelector(".close")
+.onclick = ()=>{
+
+modal.style.display="none";
+
+};
+
+window.onclick = (e)=>{
+
+if(e.target===modal){
+
+modal.style.display="none";
+
+}
+
+};
+
+function checkout(){
+
+document.getElementById("paymentModal")
+.style.display = "flex";
+
+}
+
+function closePayment(){
+
+document.getElementById("paymentModal")
+.style.display = "none";
+
+}
+
+function payMethod(method){
+
+document.getElementById("successModal").style.display="flex";
+
+cart=[];
+
+saveCart();
+
+renderCart();
+
+document.getElementById("paymentModal")
+.style.display="none";
+
+modal.style.display="none";
+
+}
+function closeSuccess(){
+document.getElementById("successModal").style.display="none";
+}
+renderProducts();
+renderCart();
+
+</script>
+<div class="success-modal" id="successModal">
+
+<div class="success-box">
+
+<div class="success-icon">✔</div>
+
+<h1>¡Compra Exitosa!</h1>
+
+<p>Gracias por comprar en Tennis West Sports.</p>
+
+<p>Tu pedido ha sido procesado correctamente.</p>
+
+<div class="gold-balloons">
+🎈 ✨ 🎈 ✨ 🎈
+</div>
+
+<button onclick="closeSuccess()" class="success-btn">
+Continuar
+</button>
+
+</div>
+
+</div>
+</body>
+</html>
